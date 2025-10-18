@@ -1,0 +1,49 @@
+import requests
+import time
+import datetime
+import os
+
+API_URL = "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd"
+
+def get_eth_price():
+    try:
+        response = requests.get(API_URL, timeout=10)
+        response.raise_for_status()
+        data = response.json()
+        return data["ethereum"]["usd"]
+    except requests.RequestException as e:
+        print(f"Error al obtener precio: {e}")
+        return None
+
+def clear_console():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+def main():
+    print("=== Seguimiento del precio de Ethereum (ETH/USD) ===")
+    print("Presiona Ctrl + C para salir\n")
+    
+    while True:
+        price = get_eth_price()
+        if price:
+            clear_console()
+            print("=== Seguimiento del precio de Ethereum (ETH/USD) ===")
+            print(f"🕒 {datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+            print(f"💰 Precio actual: ${price:,.2f} USD")
+        else:
+            print("No se pudo obtener el precio, reintentando...")
+
+        time.sleep(10)  # actualiza cada 10 segundos
+
+if __name__ == "__main__":
+    main()
+requests
+# 🪙 ETH Price Tracker (Python)
+
+Script sencillo en Python para seguir el **precio de Ethereum (ETH/USD)** en tiempo real usando la API pública de [CoinGecko](https://www.coingecko.com/).
+
+## 🚀 Cómo usarlo
+
+1. Clona este repositorio:
+   ```bash
+   git clone https://github.com/tuusuario/eth-price-tracker.git
+   cd eth-price-tracker
